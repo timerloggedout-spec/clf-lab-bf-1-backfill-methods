@@ -1,6 +1,6 @@
 schema: clf-lab-doe/v1
 family: bf-1-backfill-methods
-generation: 26
+generation: 27
 data_sha: null
 design: fractional-factorial
 design_note: '1/3 fraction: (feature_idx + layer_idx) mod 3 = model_idx mod 3'
@@ -120,107 +120,105 @@ factors:
 cells:
 - model: nb
   model_level:
-    alpha: 0.1
+    alpha: 0.02
   features: tfidf-word
   features_level:
     ngram_max: 1
   layer: dedup
-  id: g26-nb-tfidf-word-dedup-b8586b
+  id: g27-nb-tfidf-word-dedup-97adf8
+- model: nb
+  model_level:
+    alpha: 0.02
+  features: hashing
+  features_level:
+    log2_features: 16
+  layer: raw
+  id: g27-nb-hashing-raw-7cc7d0
 - model: nb
   model_level:
     alpha: 0.02
   features: tfidf-word
   features_level:
-    ngram_max: 2
+    ngram_max: 1
   layer: raw
-  id: g26-nb-tfidf-word-raw-459496
+  id: g27-nb-tfidf-word-raw-3ddecf
 - model: nb
   model_level:
-    alpha: 0.1
+    alpha: 0.004
+  features: tfidf-word
+  features_level:
+    ngram_max: 2
+  layer: raw
+  id: g27-nb-tfidf-word-raw-6500a3
+- model: nb
+  model_level:
+    alpha: 0.5
   features: tfidf-word
   features_level:
     ngram_max: 1
   layer: raw
-  id: g26-nb-tfidf-word-raw-302f34
-- model: nb
-  model_level:
-    alpha: 0.5
-  features: tfidf-word
-  features_level:
-    ngram_max: 2
-  layer: raw
-  id: g26-nb-tfidf-word-raw-5759be
-- model: nb
-  model_level:
-    alpha: 0.5
-  features: tfidf-word
-  features_level:
-    ngram_max: 2
-  layer: dedup
-  id: g26-nb-tfidf-word-dedup-23df23
+  id: g27-nb-tfidf-word-raw-95b44c
 - model: nb
   model_level:
     alpha: 0.02
+  features: tfidf-char
+  features_level:
+    ngram_max: 5
+  layer: raw
+  id: g27-nb-tfidf-char-raw-959457
+- model: nb
+  model_level:
+    alpha: 0.5
   features: tfidf-word
   features_level:
-    ngram_max: 2
+    ngram_max: 1
   layer: dedup
-  id: g26-nb-tfidf-word-dedup-bf84e1
+  id: g27-nb-tfidf-word-dedup-b1ae17
 - model: logreg
   model_level:
     C: 27.0
-  features: hashing
-  features_level:
-    log2_features: 16
-  layer: dedup
-  id: g26-logreg-hashing-dedup-4a57e3
-- model: linear-svm
-  model_level:
-    C: 0.5
-  features: hashing
-  features_level:
-    log2_features: 16
-  layer: dedup
-  id: g26-linear-svm-hashing-dedup-e3614f
-- model: logreg
-  model_level:
-    C: 27.0
-  features: hashing
-  features_level:
-    log2_features: 16
-  layer: raw
-  id: g26-logreg-hashing-raw-9a9977
-- model: small-gbm
-  model_level:
-    lr: 0.1
-    max_iter: 100
-    svd: 64
-  features: tfidf-char
-  features_level:
-    ngram_max: 5
-  layer: augmented
-  id: g26-small-gbm-tfidf-char-augmented-e6885e
-- model: logreg
-  model_level:
-    C: 27.0
-  features: tfidf-char
-  features_level:
-    ngram_max: 5
-  layer: raw
-  id: g26-logreg-tfidf-char-raw-3bd953
-- model: small-gbm
-  model_level:
-    lr: 0.1
-    max_iter: 100
-    svd: 64
   features: tfidf-word
   features_level:
     ngram_max: 3
   layer: raw
-  id: g26-small-gbm-tfidf-word-raw-828205
+  id: g27-logreg-tfidf-word-raw-d80f0c
+- model: small-gbm
+  model_level:
+    lr: 0.1
+    max_iter: 100
+    svd: 64
+  features: hashing
+  features_level:
+    log2_features: 16
+  layer: raw
+  id: g27-small-gbm-hashing-raw-a5e1bc
+- model: linear-svm
+  model_level:
+    C: 0.5
+  features: tfidf-char
+  features_level:
+    ngram_max: 5
+  layer: dedup
+  id: g27-linear-svm-tfidf-char-dedup-3f86d2
+- model: logreg
+  model_level:
+    C: 27.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 3
+  layer: dedup
+  id: g27-logreg-tfidf-word-dedup-95129f
+- model: logreg
+  model_level:
+    C: 27.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 3
+  layer: augmented
+  id: g27-logreg-tfidf-word-augmented-5323cf
 parent_top:
-- g25-nb-tfidf-word-dedup-9ff2f3
-- g25-nb-tfidf-word-raw-87a8a3
-- g25-nb-tfidf-word-dedup-f32675
+- g26-nb-tfidf-word-raw-302f34
+- g26-nb-tfidf-word-dedup-b8586b
+- g26-nb-tfidf-word-raw-459496
 minted_levels: []
-generated_ts: '2026-12-03T07:18:33Z'
+generated_ts: '2026-12-04T07:56:39Z'
