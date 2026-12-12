@@ -1,0 +1,212 @@
+schema: clf-lab-doe/v1
+family: bf-1-backfill-methods
+generation: 39
+data_sha: 2269a4325836a49c33eafb62aad64207a1ce9e6f
+design: fractional-factorial
+design_note: '1/3 fraction: (feature_idx + layer_idx) mod 3 = model_idx mod 3'
+batch_size: 12
+eval:
+  folds: 5
+  repeats: 2
+  seed: 7
+  aug_copies: 1
+  metric: macro_f1
+improve:
+  top_k: 3
+  explore: 2
+  min_delta: 0.005
+factors:
+  model:
+    levels:
+    - logreg
+    - linear-svm
+    - nb
+    - small-gbm
+    params:
+      logreg:
+        C:
+          values:
+          - 0.3
+          - 1.0
+          - 3.0
+          - 9.0
+          - 27.0
+          - 81.0
+          - 243.0
+          - 729.0
+          min: 0.001
+          max: 1000
+      linear-svm:
+        C:
+          values:
+          - 0.1
+          - 0.5
+          - 2.0
+          min: 0.001
+          max: 1000
+      nb:
+        alpha:
+          values:
+          - 0.004
+          - 0.02
+          - 0.1
+          - 0.5
+          - 1.0
+          - 2.0
+          min: 0.001
+          max: 10
+      small-gbm:
+        lr:
+          values:
+          - 0.05
+          - 0.1
+          - 0.2
+          min: 0.005
+          max: 0.5
+        max_iter:
+          values:
+          - 50
+          - 100
+          - 200
+          min: 20
+          max: 300
+          int: true
+        svd:
+          values:
+          - 32
+          - 64
+          - 96
+          min: 8
+          max: 128
+          int: true
+  features:
+    levels:
+    - tfidf-word
+    - tfidf-char
+    - hashing
+    params:
+      tfidf-word:
+        ngram_max:
+          values:
+          - 1
+          - 2
+          - 3
+          - 4
+          min: 1
+          max: 4
+          int: true
+      tfidf-char:
+        ngram_max:
+          values:
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          min: 3
+          max: 7
+          int: true
+      hashing:
+        log2_features:
+          values:
+          - 12
+          - 14
+          - 16
+          - 18
+          min: 12
+          max: 18
+          int: true
+  layer:
+    levels:
+    - raw
+    - dedup
+    - augmented
+cells:
+- model: nb
+  model_level:
+    alpha: 0.5
+  features: hashing
+  features_level:
+    log2_features: 14
+  layer: dedup
+  id: g39-nb-hashing-dedup-c91cbe
+- model: nb
+  model_level:
+    alpha: 0.5
+  features: hashing
+  features_level:
+    log2_features: 12
+  layer: raw
+  id: g39-nb-hashing-raw-64dc56
+- model: nb
+  model_level:
+    alpha: 1.0
+  features: hashing
+  features_level:
+    log2_features: 14
+  layer: raw
+  id: g39-nb-hashing-raw-0be156
+- model: nb
+  model_level:
+    alpha: 1.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 3
+  layer: augmented
+  id: g39-nb-tfidf-word-augmented-9d4ecc
+- model: nb
+  model_level:
+    alpha: 1.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 2
+  layer: raw
+  id: g39-nb-tfidf-word-raw-b4f002
+- model: nb
+  model_level:
+    alpha: 1.0
+  features: hashing
+  features_level:
+    log2_features: 16
+  layer: dedup
+  id: g39-nb-hashing-dedup-e12405
+- model: nb
+  model_level:
+    alpha: 2.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 3
+  layer: raw
+  id: g39-nb-tfidf-word-raw-fa8c5d
+- model: nb
+  model_level:
+    alpha: 0.1
+  features: hashing
+  features_level:
+    log2_features: 14
+  layer: raw
+  id: g39-nb-hashing-raw-2ada97
+- model: nb
+  model_level:
+    alpha: 0.5
+  features: hashing
+  features_level:
+    log2_features: 14
+  layer: augmented
+  id: g39-nb-hashing-augmented-260fef
+- model: nb
+  model_level:
+    alpha: 0.5
+  features: hashing
+  features_level:
+    log2_features: 16
+  layer: augmented
+  id: g39-nb-hashing-augmented-bdb254
+parent_top:
+- g38-nb-tfidf-word-raw-8e5129
+- g38-nb-hashing-raw-cf8555
+- g38-nb-hashing-dedup-23d926
+minted_levels:
+- factor: features.hashing.log2_features
+  new_level: 12
+generated_ts: '2026-12-11T15:04:39Z'
