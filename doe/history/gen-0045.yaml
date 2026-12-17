@@ -1,0 +1,179 @@
+schema: clf-lab-doe/v1
+family: bf-1-backfill-methods
+generation: 45
+data_sha: 6a62c4548bda252bbf9ab640e31ac7f84bf2619e
+design: fractional-factorial
+design_note: '1/3 fraction: (feature_idx + layer_idx) mod 3 = model_idx mod 3'
+batch_size: 12
+eval:
+  folds: 5
+  repeats: 2
+  seed: 7
+  aug_copies: 1
+  metric: macro_f1
+improve:
+  top_k: 3
+  explore: 2
+  min_delta: 0.005
+factors:
+  model:
+    levels:
+    - logreg
+    - linear-svm
+    - nb
+    - small-gbm
+    params:
+      logreg:
+        C:
+          values:
+          - 0.3
+          - 1.0
+          - 3.0
+          - 9.0
+          - 27.0
+          - 81.0
+          - 243.0
+          - 729.0
+          min: 0.001
+          max: 1000
+      linear-svm:
+        C:
+          values:
+          - 0.1
+          - 0.5
+          - 2.0
+          min: 0.001
+          max: 1000
+      nb:
+        alpha:
+          values:
+          - 0.004
+          - 0.02
+          - 0.1
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          min: 0.001
+          max: 10
+      small-gbm:
+        lr:
+          values:
+          - 0.05
+          - 0.1
+          - 0.2
+          min: 0.005
+          max: 0.5
+        max_iter:
+          values:
+          - 50
+          - 100
+          - 200
+          min: 20
+          max: 300
+          int: true
+        svd:
+          values:
+          - 32
+          - 64
+          - 96
+          min: 8
+          max: 128
+          int: true
+  features:
+    levels:
+    - tfidf-word
+    - tfidf-char
+    - hashing
+    params:
+      tfidf-word:
+        ngram_max:
+          values:
+          - 1
+          - 2
+          - 3
+          - 4
+          min: 1
+          max: 4
+          int: true
+      tfidf-char:
+        ngram_max:
+          values:
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          min: 3
+          max: 7
+          int: true
+      hashing:
+        log2_features:
+          values:
+          - 12
+          - 14
+          - 16
+          - 18
+          min: 12
+          max: 18
+          int: true
+  layer:
+    levels:
+    - raw
+    - dedup
+    - augmented
+cells:
+- model: nb
+  model_level:
+    alpha: 2.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 4
+  layer: dedup
+  id: g45-nb-tfidf-word-dedup-b7f985
+- model: nb
+  model_level:
+    alpha: 2.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 4
+  layer: raw
+  id: g45-nb-tfidf-word-raw-efd9d9
+- model: nb
+  model_level:
+    alpha: 4.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 3
+  layer: dedup
+  id: g45-nb-tfidf-word-dedup-7aea10
+- model: nb
+  model_level:
+    alpha: 4.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 2
+  layer: raw
+  id: g45-nb-tfidf-word-raw-ce0bd7
+- model: nb
+  model_level:
+    alpha: 1.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 4
+  layer: augmented
+  id: g45-nb-tfidf-word-augmented-5baa4c
+- model: nb
+  model_level:
+    alpha: 4.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 4
+  layer: augmented
+  id: g45-nb-tfidf-word-augmented-97aac4
+parent_top:
+- g44-nb-tfidf-word-dedup-7096d9
+- g44-nb-tfidf-word-raw-c6c84b
+- g44-nb-tfidf-word-augmented-2189a7
+minted_levels: []
+generated_ts: '2026-12-16T21:03:31Z'
